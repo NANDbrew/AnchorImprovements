@@ -22,7 +22,7 @@ namespace AnchorRework
             [HarmonyPostfix]
             private static void LateUpdate(GoPointer __instance, PickupableItem ___heldItem, float ___timerAfterPickup, GoPointerButton ___pointedAtButton, float ___throwDelay)
             {
-                if ((bool)___heldItem && ___timerAfterPickup >= 0.66f && ___pointedAtButton == null && ___heldItem.GetComponent<ShipItem>() == null && ___heldItem.GetComponent<Rigidbody>() is Rigidbody component)
+                if ((bool)___heldItem && ___timerAfterPickup >= 0.66f && ___pointedAtButton == null && ___heldItem.GetComponent<Anchor>() != null && ___heldItem.GetComponent<Rigidbody>() is Rigidbody component)
                 {
                     if (GameInput.GetKey(InputName.Throw) || (Settings.autoThrow && GameInput.GetKey(InputName.PickUp)))
                     {
